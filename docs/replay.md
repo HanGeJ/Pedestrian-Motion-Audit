@@ -2,7 +2,7 @@
 
 ## Public checks
 
-Run the commands in the [main guide](../README.md) from the repository root. The public checker verifies derived tables without access to individual records. The root file `tables.sha256` covers all distributed CSV files. The separate manifest in `artwork/records/` describes the full figure archive, including inputs that are withheld from the public copy. Run `verify_records.py` at the root to check this release. Preserve the original line endings. The source and analysis plans in the R18 and R20 folders document the experiments, including exploratory comparisons.
+Run the commands in the [main guide](../README.md) from the repository root. The public checker verifies derived tables without access to individual records. The root file `tables.sha256` covers all distributed CSV files. The separate manifest in `artwork/records/` describes the full figure archive, including inputs that are withheld from the public copy. Run `verify_records.py` at the root to check this release. Preserve the original line endings. The [R18 summary](../reproduction/R18/PLAN.md), [addendum](../reproduction/R18/ADDENDUM.md) and [R20 summary](../reproduction/R20/PLAN_EXCERPT.md) describe the order of the analyses and link to the earlier records.
 
 ## Additional inputs
 
@@ -10,7 +10,7 @@ Run the commands in the [main guide](../README.md) from the repository root. The
 
 | Archive | Purpose |
 | --- | --- |
-| Source_Data_and_Code.zip | Full verification scripts, group sums, example walks, source code, plotting inputs and module guides |
+| Source_Data_and_Code.zip | Full verification scripts, group sums, selected examples, local ETH preparation, source code, plotting inputs and module guides |
 | Frozen_Weights.zip | Fitted states under both module paths |
 | Replay_Scores.zip | Endpoint banks, reference scores and grouping descriptors |
 | R20_Full_Scores.zip | 72 per-window score files for model selection and test evaluation |
@@ -19,15 +19,37 @@ Run the commands in the [main guide](../README.md) from the repository root. The
 
 The compact extract duplicates selected fields from the other archives. The file map has 355 entries for the weights and score archives and another 18 for measurement inputs. The same underlying files may occur under more than one module path.
 
-## Verification with authorised access
+## Review archive, revision 2
 
-Use a separate working directory outside this repository. Extract the full source archive into its own subdirectory and leave the four weight and score archives compressed in the parent directory. In the **extracted full archive**, use Python 3.12 with NumPy and run
+Keep the review files in a separate directory. After extracting the outer ZIP, leave the six inner archives compressed. In the directory containing `verify_review.py` run the standard check with Python 3.10 or later. The extended check also requires NumPy and SciPy.
 
 ```shell
-python -B verify_records.py --archives ..
+python -B verify_review.py
+python -B verify_review.py --full
 ```
 
-The verifier in that archive checks the splits, the 576 means and 3,036 held-out group records without running any model. The public checker of the same name operates only on released tables. The processed measurement archive is optional for this verification.
+The extended check reconstructs 576 validation means and 3,036 held-out group rows from stored scores. Both checks run without model inference, the ETH example or `Processed_Inputs.zip`. The public repository uses `verify_records.py` for aggregate checks. Neither the outer checker nor the review inputs are included here.
+
+The review archive contains individual examples, group records and window-level scores. Combining the candidate endpoints and error records in `Replay_Scores.zip` can reveal the measured endpoints of 21,573 windows. See [Data sources and conditions of use](../DATA_SOURCES.md).
+
+### Drawing from the review archive
+
+The following commands apply only to the review archive. With Inkscape on the system path and Liberation Sans installed, these commands redraw 13 illustrations.
+
+```shell
+python -m zipfile -e Source_Data_and_Code.zip source
+cd source
+python -B artwork/rebuild.py
+```
+
+Fig. 5 and Supplementary Fig. 5 also require the annotation archive from [BIWI Walking Pedestrians](https://vision.ee.ethz.ch/datsets.html). Keep it outside this repository. From the extracted `source` directory, replace the example path with the local TGZ or `seq_eth/obsmat.txt` path.
+
+```shell
+python -B prepare_eth.py --input "/path/to/ewap_dataset_light.tgz"
+python -B artwork/rebuild.py --require-all
+```
+
+This regenerates the plotting table locally and renders all 15 illustrations. The D24 example uses eleven stored interior offsets from the chord. The Table 1 checks run from `artwork/evidence/endpoint_policy.py` in the extracted source. The root review guide describes the archive layout.
 
 ## Replaying analyses
 
@@ -35,4 +57,4 @@ Full replay requires the corresponding authorised inputs in the paths listed in 
 
 - R18 uses seeds 42, 43 and 44. Its historical squared-velocity control differs from the two-span DIME score in R20. The R18 scripts, mixture and optimisation controls depend on the original measurements or grouped records.
 - R20 recomputes validation and test summaries with `src/analysis.py` using the extracted score and grouping arrays. The script `src/verify.py` checks the resulting tables including the grouped sums. Recomputing per-window predictions using `exact/score_exact.py` also requires fitted states and processed inputs.
-- Fig. 2 and its records check require the example drawing and group totals. Figs. 3 and 5 and Supplementary Figs. 2, 3 and 5 require individual or session summaries, paired coordinates or example walks. Use the drawing instructions in the full archive if these inputs are available.
+- The Fig. 2 records check uses the Spanish example and group totals. Fig. 3 and Supplementary Figs. 2 and 3 use additional records from the review archive. Fig. 5 and Supplementary Fig. 5 share the locally generated walk table described above.

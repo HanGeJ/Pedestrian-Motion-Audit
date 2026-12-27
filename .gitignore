@@ -43,3 +43,16 @@ artwork/records/results/example.*
 **/terrace_ID.csv
 **/block_ledger.csv
 **/example.json
+
+# Review-only files and local ETH extracts
+/artwork/src/data/local/
+/source/
+/Source_Data*/
+/ewap_dataset/
+/seq_eth/
+/seq_hotel/
+*.tgz
+obsmat.txt
+/verify_review.py
+/prepare_eth.py
+/SHA256SUMS.txt

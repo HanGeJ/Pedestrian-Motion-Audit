@@ -1,0 +1,30 @@
+# Data sources and conditions of use
+
+*Redefining success in pedestrian trajectory prediction*
+
+The source studies and data providers retain their respective rights. Each licence below applies to its identified material. This notice does not change existing permissions or grant a blanket licence over the collection, fitted weights or analysis software. References to the review archive describe the materials made available to assess the paper. The public repository distributes a smaller set of aggregate records and scripts.
+
+## Trajectories released under CC BY 4.0
+
+The two cited Zenodo releases carry the [Creative Commons Attribution 4.0 International licence](https://creativecommons.org/licenses/by/4.0/) ([legal code](https://creativecommons.org/licenses/by/4.0/legalcode.en)). Credit the original creators, link to the source and licence, indicate modifications and preserve applicable attribution and disclaimer notices. The review arrangements impose no additional restrictions on rights already granted under these licences. The original creators do not endorse this analysis. Other rights, including privacy rights, may apply.
+
+- **Eindhoven Centraal** (`station`). Caspar A. S. Pouw, Geert G. M. van der Vleuten, Alessandro Corbetta and Federico Toschi. *Data-driven physics-based modeling of pedestrian dynamics – dataset: Pedestrian trajectories at Eindhoven train station*, v1 (2024). [Zenodo 13784588](https://doi.org/10.5281/zenodo.13784588). The trajectories were acquired by ProRail BV. The original release omits precise dates and times. This study used 12,000 windows grouped into 60 daily blocks.
+- **Individual and group walks**. Iñaki Echeverría-Huarte, Claudio Feliciani, Katsuhiro Nishinari, Angel Sánchez, Angel Garcimartín and Iker Zuriguel. *Individual locomotor bias drives counterclockwise motion in pedestrian crowds*, v3 (2026). [Zenodo 19592341](https://doi.org/10.5281/zenodo.19592341) and [associated article](https://doi.org/10.1038/s41467-026-73713-w). The analysis used the individual trajectories recorded in Spain (`solo`, 1,701 windows from 209 files), Spanish group sessions (`spain`, 4,320 windows from 11 sessions) and Japanese group sessions (`japan`, 3,552 windows from 10 sessions).
+
+Processing included selecting windows, resampling positions, transforming coordinates for specific comparisons, grouping observations and computing errors. In the review archive, Figure 2 uses one Spanish group example and Figure 5 includes a Spanish individual walk. The proposal coordinates and error records in `Replay_Scores.zip` can jointly reveal the measured endpoint of each of the 21,573 processed windows. These are window-level research records. Omitting the separate measurement archive does not make those endpoints irrecoverable.
+
+## Benchmarks
+
+- **ETH and Hotel**. S. Pellegrini, A. Ess, K. Schindler and L. Van Gool, [*You'll Never Walk Alone*](https://doi.org/10.1109/ICCV.2009.5459260) (2009). The [ETH Zurich Computer Vision Lab](https://vision.ee.ethz.ch/datsets.html) lists the BIWI Walking Pedestrians dataset for research use. See also the [ETH copyright notice](https://ethz.ch/en/footer/disclaimer-copyright.html). The distributed tables contain aggregate results. The plot for Fig. 5a and Supplementary Fig. 5a requires an annotation file obtained directly from ETH. The full review code reconstructs the plot locally using the measured positions, the analytical rules and the fitted model's interior displacements from the chord. The original ETH annotation file and the resulting coordinate table are excluded from distribution. Keep the locally generated files outside any redistributed archive.
+- **UCY** (Univ, Zara 1 and Zara 2). A. Lerner, Y. Chrysanthou and D. Lischinski, [*Crowds by Example*](https://doi.org/10.1111/j.1467-8659.2007.01089.x) (2007). See [UCY Graphics, Crowds Data](https://graphics.cs.ucy.ac.cy/index.php/portfolio). The comparisons use aggregate results. Obtain any underlying annotations from the provider under the applicable terms.
+- **Stanford Drone Dataset**. A. Robicquet, A. Sadeghian, A. Alahi and S. Savarese, [*Learning Social Etiquette*](https://doi.org/10.1007/978-3-319-46484-8_33) (2016). The [Stanford source dataset](https://cvgl.stanford.edu/projects/uav_data/) carries the [Creative Commons Attribution–NonCommercial–ShareAlike 3.0 Unported licence](https://creativecommons.org/licenses/by-nc-sa/3.0/). Observe attribution, non-commercial use and applicable share-alike conditions for the licensed material and adaptations. The tables report aggregate comparisons in pixels. Source footage and frame annotations are excluded.
+
+## Multi-camera recordings
+
+**EPFL Terrace, Laboratory and Passageway**. F. Fleuret, J. Berclaz, R. Lengagne and P. Fua, [*Multicamera People Tracking with a Probabilistic Occupancy Map*](https://doi.org/10.1109/TPAMI.2007.1174) (2008). Original videos, calibration and ground truth are © CVLab, EPFL. The [provider's page](https://www.epfl.ch/labs/cvlab/data/data-pom-index-php/) permits research use and requests citation for published results.
+
+For Terrace, the study projected detector outputs onto the ground plane and used sparse identity annotations for association. The review archive includes derived coordinates for a two-view example, track and window indices and error summaries for 528 paired windows from nine track identities. The track codes group repeated measurements. The original videos, calibration files and ground-truth files remain with the provider. Third-party annotations, if obtained separately, remain subject to their own terms.
+
+## Scope of verification
+
+The review archive supports checks on stored scores and group statistics. It excludes the separate `Processed_Inputs.zip` used for model inference. Access to those inputs depends on the corresponding provider terms. During review, requests may be directed to the corresponding authors through the handling editor. Source records and public citations should accompany any permitted redistribution of the relevant materials.

@@ -63,4 +63,6 @@ Output goes to `artwork/fig/`. The public set comprises Figs. 1, 4 and 6, Supple
 
 The public checks start from aggregate tables. Reconstructing validation means from individual windows, refitting models, reproducing grouped uncertainty estimates and running inference require additional inputs. [Reproduction notes](docs/replay.md) identify the archives and the relevant scripts. The benchmark and forecast-horizon controls are represented by archived summaries. The training code here covers the R18 and shared-endpoint R20 analyses.
 
-The original recordings, coordinates, participant-level records, model states and per-window arrays are outside this repository. Access to source measurements is governed by the respective providers. The paper's Data availability and Code availability statements describe access to additional materials.
+See [Data sources and conditions of use](DATA_SOURCES.md) for attribution, processing and provider terms. The repository excludes the original recordings, individual walk tables, model states and per-window score arrays. The R18 and R20 protocol summaries link to the earlier records.
+
+The separate review archive includes a root checker (`verify_review.py`). Rebuilding Fig. 5 and Supplementary Fig. 5 there requires a local copy of the BIWI annotations from ETH Zurich. The public checks and the nine illustrations above require no ETH download. See [Reproduction notes](docs/replay.md) for the two workflows.
