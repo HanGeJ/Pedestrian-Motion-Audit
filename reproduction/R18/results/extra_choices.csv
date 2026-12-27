@@ -1,0 +1,9 @@
+domain,fold,lock,best,motion,R_score,R_medoid,R_cv,R_nearest,R_exact
+station,0,J24,D24,Cshort,Bjerk,C,Varc,C,C
+station,1,J24,D24,Cshort,Bfit,C,Varc,C,C
+solo,0,J24,D24,P6,CTRV,CTRV,CTRV,CTRV,Mirror
+solo,1,J24,D24,P6,CTRV,CTRV,CTRV,CTRV,Mirror
+spain,0,Bjerk,D24,P6,Bjerk,Varc,CTRV,Mirror,Mirror
+spain,1,Bjerk,D24,J24,Bjerk,Varc,CTRV,Mirror,Mirror
+japan,0,Bjerk,J24,P6,Bjerk,Bjerk,CTRV,Mirror,Mirror
+japan,1,Bjerk,P6,P6,Bjerk,Bjerk,CTRV,B,Mirror

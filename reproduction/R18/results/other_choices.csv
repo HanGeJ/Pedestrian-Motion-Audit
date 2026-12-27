@@ -1,0 +1,17 @@
+domain,fold,policy,rule,best,lock
+station,0,k1,Vline,D24,J24
+station,0,medoid,C,D24,J24
+station,1,k1,Vline,D24,J24
+station,1,medoid,C,D24,J24
+solo,0,k1,CTRV,D24,D24
+solo,0,medoid,CTRV,D24,J24
+solo,1,k1,CTRV,D24,J24
+solo,1,medoid,CTRV,D24,J24
+spain,0,k1,Mirror,D24,J24
+spain,0,medoid,Varc,D24,J24
+spain,1,k1,Varc,D24,J24
+spain,1,medoid,Varc,D24,J24
+japan,0,k1,CTRV,J24,D24
+japan,0,medoid,Bjerk,J24,J24
+japan,1,k1,CTRV,P6,D24
+japan,1,medoid,Bjerk,P6,Bjerk
